@@ -119,7 +119,7 @@ export default function BudgetScreen() {
       title="Budgets"
       subtitle="Keep your spending aligned with the limits you set."
     >
-      <View className="mx-5 mb-6 rounded-3xl bg-slate-900 p-6">
+      <View className="mx-5 mb-6 rounded-3xl bg-teal-800 p-6">
         <View className="h-11 w-11 items-center justify-center rounded-xl bg-white/10">
           <Ionicons name="pie-chart-outline" size={23} color="#5eead4" />
         </View>

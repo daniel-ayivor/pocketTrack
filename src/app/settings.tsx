@@ -1,7 +1,13 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  Text,
+  View,
+} from "react-native";
 
 import { useLocalAuth } from "@/components/local-auth-gate";
 import { PageShell } from "@/components/page-shell";
@@ -34,6 +40,8 @@ const settingsItems = [
 export default function SettingsScreen() {
   const { profile, signOut } = useLocalAuth();
   const [signOutError, setSignOutError] = useState<string | null>(null);
+  const [confirmSignOutVisible, setConfirmSignOutVisible] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [hideBalances, setHideBalances] = useState(false);
   const [preferenceError, setPreferenceError] = useState<string | null>(null);
 
@@ -77,13 +85,17 @@ export default function SettingsScreen() {
   }
 
   async function handleSignOut() {
+    setSigningOut(true);
     setSignOutError(null);
     try {
       await signOut();
+      setConfirmSignOutVisible(false);
     } catch (error) {
       setSignOutError(
         error instanceof Error ? error.message : "Could not sign out."
       );
+    } finally {
+      setSigningOut(false);
     }
   }
 
@@ -92,8 +104,15 @@ export default function SettingsScreen() {
       eyebrow="Personalize"
       title="Settings"
       subtitle="Manage your app details and understand how your data is stored."
+      onBack={() => {
+        if (router.canGoBack()) {
+          router.back();
+        } else {
+          router.replace("/more");
+        }
+      }}
     >
-      <View className="mx-5 rounded-3xl bg-slate-900 p-6">
+      <View className="mx-5 rounded-3xl bg-teal-800 p-6">
         <View className="h-11 w-11 items-center justify-center rounded-xl bg-white/10">
           <Ionicons name="shield-checkmark-outline" size={23} color="#5eead4" />
         </View>
@@ -193,18 +212,70 @@ export default function SettingsScreen() {
         <Pressable
           accessibilityRole="button"
           className="items-center rounded-xl border border-red-200 bg-white px-5 py-4"
-          onPress={() => void handleSignOut()}
+          onPress={() => {
+            setSignOutError(null);
+            setConfirmSignOutVisible(true);
+          }}
         >
           <Text className="font-semibold text-red-700">Sign out</Text>
         </Pressable>
-        {signOutError && (
-          <Text className="mt-2 text-sm text-red-700">{signOutError}</Text>
-        )}
         <Text className="mt-3 text-center text-xs leading-5 text-slate-500">
           Signing out locks the local profile. Your finance data remains stored
           on this device.
         </Text>
       </View>
+
+      <Modal
+        animationType="fade"
+        onRequestClose={() => {
+          if (!signingOut) {
+            setConfirmSignOutVisible(false);
+          }
+        }}
+        transparent
+        visible={confirmSignOutVisible}
+      >
+        <View className="flex-1 items-center justify-center bg-black/50 px-6">
+          <View className="w-full max-w-sm rounded-3xl bg-white p-6">
+            <View className="h-12 w-12 items-center justify-center rounded-full bg-red-50">
+              <Ionicons name="log-out-outline" size={24} color="#b91c1c" />
+            </View>
+            <Text className="mt-4 text-xl font-bold text-slate-900">
+              Sign out?
+            </Text>
+            <Text className="mt-2 text-sm leading-5 text-slate-600">
+              This will lock your local profile. Your saved finance data will
+              remain on this device.
+            </Text>
+            {signOutError && (
+              <Text className="mt-3 text-sm text-red-700">{signOutError}</Text>
+            )}
+            <View className="mt-6 flex-row">
+              <Pressable
+                accessibilityRole="button"
+                className="mr-2 flex-1 items-center rounded-xl bg-slate-100 px-4 py-3"
+                disabled={signingOut}
+                onPress={() => setConfirmSignOutVisible(false)}
+              >
+                <Text className="font-semibold text-slate-700">Cancel</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                className="ml-2 flex-1 flex-row items-center justify-center rounded-xl bg-red-700 px-4 py-3"
+                disabled={signingOut}
+                onPress={() => void handleSignOut()}
+              >
+                {signingOut && (
+                  <ActivityIndicator size="small" color="white" />
+                )}
+                <Text className="ml-2 font-semibold text-white">
+                  {signingOut ? "Signing out…" : "Sign out"}
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </PageShell>
   );
 }

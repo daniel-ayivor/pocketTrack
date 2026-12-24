@@ -136,6 +136,8 @@ function LocalAuthScreen({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const isCreating = mode === "create";
@@ -165,6 +167,8 @@ function LocalAuthScreen({
     setError(null);
     setPassword("");
     setConfirmPassword("");
+    setPasswordVisible(false);
+    setConfirmPasswordVisible(false);
   }
 
   return (
@@ -232,33 +236,75 @@ function LocalAuthScreen({
             <Text className="mb-2 text-sm font-medium text-slate-700">
               Password
             </Text>
-            <TextInput
-              autoCapitalize="none"
-              autoComplete={isCreating ? "new-password" : "current-password"}
-              className="rounded-xl border border-slate-200 px-4 py-3 text-base text-slate-900"
-              onChangeText={setPassword}
-              placeholder="At least 8 characters"
-              placeholderTextColor="#94a3b8"
-              secureTextEntry
-              textContentType={isCreating ? "newPassword" : "password"}
-              value={password}
-            />
+            <View className="flex-row items-center rounded-xl border border-slate-200 px-4">
+              <TextInput
+                autoCapitalize="none"
+                autoComplete={isCreating ? "new-password" : "current-password"}
+                className="flex-1 py-3 text-base text-slate-900"
+                onChangeText={setPassword}
+                placeholder="At least 8 characters"
+                placeholderTextColor="#94a3b8"
+                secureTextEntry={!passwordVisible}
+                textContentType={isCreating ? "newPassword" : "password"}
+                value={password}
+              />
+              <Pressable
+                accessibilityLabel={
+                  passwordVisible ? "Hide password" : "Show password"
+                }
+                accessibilityRole="button"
+                className="ml-3 h-10 w-10 items-center justify-center"
+                hitSlop={8}
+                onPress={() => setPasswordVisible((visible) => !visible)}
+              >
+                <Ionicons
+                  name={passwordVisible ? "eye-off-outline" : "eye-outline"}
+                  size={21}
+                  color="#64748b"
+                />
+              </Pressable>
+            </View>
 
             {isCreating && (
               <>
                 <Text className="mb-2 mt-4 text-sm font-medium text-slate-700">
                   Confirm password
                 </Text>
-                <TextInput
-                  autoCapitalize="none"
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-base text-slate-900"
-                  onChangeText={setConfirmPassword}
-                  placeholder="Re-enter your password"
-                  placeholderTextColor="#94a3b8"
-                  secureTextEntry
-                  textContentType="newPassword"
-                  value={confirmPassword}
-                />
+                <View className="flex-row items-center rounded-xl border border-slate-200 px-4">
+                  <TextInput
+                    autoCapitalize="none"
+                    className="flex-1 py-3 text-base text-slate-900"
+                    onChangeText={setConfirmPassword}
+                    placeholder="Re-enter your password"
+                    placeholderTextColor="#94a3b8"
+                    secureTextEntry={!confirmPasswordVisible}
+                    textContentType="newPassword"
+                    value={confirmPassword}
+                  />
+                  <Pressable
+                    accessibilityLabel={
+                      confirmPasswordVisible
+                        ? "Hide confirmation password"
+                        : "Show confirmation password"
+                    }
+                    accessibilityRole="button"
+                    className="ml-3 h-10 w-10 items-center justify-center"
+                    hitSlop={8}
+                    onPress={() =>
+                      setConfirmPasswordVisible((visible) => !visible)
+                    }
+                  >
+                    <Ionicons
+                      name={
+                        confirmPasswordVisible
+                          ? "eye-off-outline"
+                          : "eye-outline"
+                      }
+                      size={21}
+                      color="#64748b"
+                    />
+                  </Pressable>
+                </View>
               </>
             )}
 

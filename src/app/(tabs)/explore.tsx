@@ -35,7 +35,7 @@ export default function ExploreScreen() {
       title="Explore PocketTrack"
       subtitle="Simple tools to help you stay on top of everyday money."
     >
-      <View className="mx-5 rounded-3xl bg-slate-900 p-6">
+      <View className="mx-5 rounded-3xl bg-teal-800 p-6">
         <Text className="text-sm font-semibold text-teal-300">
           A little progress adds up
         </Text>

@@ -273,7 +273,7 @@ export default function HomeScreen() {
           </Pressable>
         </View>
 
-        <View className="mx-5 rounded-3xl bg-slate-900 p-6">
+        <View className="mx-5 rounded-3xl bg-teal-800 p-6">
           <View className="flex-row items-center justify-between">
             <Text className="text-sm font-medium text-slate-300">
               Total wallet balance

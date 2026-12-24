@@ -32,6 +32,8 @@ export default function ProfileScreen() {
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
+  const [confirmSignOutVisible, setConfirmSignOutVisible] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -82,13 +84,17 @@ export default function ProfileScreen() {
   }
 
   async function handleSignOut() {
+    setSigningOut(true);
     setSignOutError(null);
     try {
       await signOut();
+      setConfirmSignOutVisible(false);
     } catch (cause) {
       setSignOutError(
         cause instanceof Error ? cause.message : "Could not sign out."
       );
+    } finally {
+      setSigningOut(false);
     }
   }
 
@@ -97,8 +103,15 @@ export default function ProfileScreen() {
       eyebrow="Your space"
       title="Profile"
       subtitle="A snapshot of your PocketTrack setup."
+      onBack={() => {
+        if (router.canGoBack()) {
+          router.back();
+        } else {
+          router.replace("/more");
+        }
+      }}
     >
-      <View className="mx-5 items-center rounded-3xl bg-slate-900 px-6 py-8">
+      <View className="mx-5 items-center rounded-3xl bg-teal-800 px-6 py-8">
         <View className="h-20 w-20 items-center justify-center rounded-full bg-teal-700">
           <Ionicons name="person-outline" size={36} color="white" />
         </View>
@@ -254,14 +267,66 @@ export default function ProfileScreen() {
         <Pressable
           accessibilityRole="button"
           className="items-center rounded-xl border border-red-200 bg-white px-5 py-4"
-          onPress={() => void handleSignOut()}
+          onPress={() => {
+            setSignOutError(null);
+            setConfirmSignOutVisible(true);
+          }}
         >
           <Text className="font-semibold text-red-700">Sign out</Text>
         </Pressable>
-        {signOutError && (
-          <Text className="mt-2 text-sm text-red-700">{signOutError}</Text>
-        )}
       </View>
+
+      <Modal
+        animationType="fade"
+        onRequestClose={() => {
+          if (!signingOut) {
+            setConfirmSignOutVisible(false);
+          }
+        }}
+        transparent
+        visible={confirmSignOutVisible}
+      >
+        <View className="flex-1 items-center justify-center bg-black/50 px-6">
+          <View className="w-full max-w-sm rounded-3xl bg-white p-6">
+            <View className="h-12 w-12 items-center justify-center rounded-full bg-red-50">
+              <Ionicons name="log-out-outline" size={24} color="#b91c1c" />
+            </View>
+            <Text className="mt-4 text-xl font-bold text-slate-900">
+              Sign out?
+            </Text>
+            <Text className="mt-2 text-sm leading-5 text-slate-600">
+              This will lock your local profile. Your saved finance data will
+              remain on this device.
+            </Text>
+            {signOutError && (
+              <Text className="mt-3 text-sm text-red-700">{signOutError}</Text>
+            )}
+            <View className="mt-6 flex-row">
+              <Pressable
+                accessibilityRole="button"
+                className="mr-2 flex-1 items-center rounded-xl bg-slate-100 px-4 py-3"
+                disabled={signingOut}
+                onPress={() => setConfirmSignOutVisible(false)}
+              >
+                <Text className="font-semibold text-slate-700">Cancel</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                className="ml-2 flex-1 flex-row items-center justify-center rounded-xl bg-red-700 px-4 py-3"
+                disabled={signingOut}
+                onPress={() => void handleSignOut()}
+              >
+                {signingOut && (
+                  <ActivityIndicator size="small" color="white" />
+                )}
+                <Text className="ml-2 font-semibold text-white">
+                  {signingOut ? "Signing out…" : "Sign out"}
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </PageShell>
   );
 }

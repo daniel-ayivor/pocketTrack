@@ -1,9 +1,8 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { ActivityIndicator, Text, View, useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 import { LocalAuthGate } from '@/components/local-auth-gate';
 import { useDatabaseMigrations } from '@/database/migrate';
 import '../global.css';
@@ -28,7 +27,11 @@ export default function TabLayout() {
         </View>
       ) : success ? (
         <LocalAuthGate>
-          <AppTabs />
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="profile" />
+            <Stack.Screen name="settings" />
+          </Stack>
         </LocalAuthGate>
       ) : (
         <View className="flex-1 items-center justify-center bg-slate-50">

@@ -1,3 +1,70 @@
+// {
+//   "expo": {
+//     "name": "PocketTrack",
+//     "slug": "PocketTrack",
+//     "version": "1.0.0",
+//     "orientation": "portrait",
+//     "icon": "./assets/images/icon.png",
+//     "scheme": "pockettrack",
+//     "userInterfaceStyle": "automatic",
+//     "ios": {
+//       "icon": "./assets/expo.icon"
+//     },
+//     "android": {
+//       "adaptiveIcon": {
+//         "backgroundColor": "#E6F4FE",
+//         "foregroundImage": "./assets/images/android-icon-foreground.png",
+//         "backgroundImage": "./assets/images/android-icon-background.png",
+//         "monochromeImage": "./assets/images/android-icon-monochrome.png"
+//       },
+//       "predictiveBackGestureEnabled": false
+//     },
+//     "web": {
+//       "output": "server",
+//       "favicon": "./assets/images/favicon.png",
+//       "bundler": "metro"
+//     },
+//     "plugins": [
+//       [
+//         "expo-router",
+//         {
+//           "headers": {
+//             "Cross-Origin-Embedder-Policy": "credentialless",
+//             "Cross-Origin-Opener-Policy": "same-origin"
+//           }
+//         }
+//       ],
+//       [
+//         "expo-splash-screen",
+//         {
+//           "backgroundColor": "#208AEF",
+//           "image": "./assets/images/splash-icon.png",
+//           "imageWidth": 76
+//         }
+//       ],
+//       "expo-sqlite"
+//     ],
+//     "experiments": {
+//       "typedRoutes": true,
+//       "reactCompiler": true
+//     },
+//     "extra": {
+//       "router": {
+//         "headers": {
+//           "Cross-Origin-Embedder-Policy": "credentialless",
+//           "Cross-Origin-Opener-Policy": "same-origin"
+//         },
+//         "asyncRoutes": {
+//           "web": true
+//         }
+//       },
+//       "eas": {
+//         "projectId": "a94621b0-b35f-48a6-ae13-5dc4361cc409"
+//       }
+//     }
+//   }
+// }
+
 {
   "expo": {
     "name": "PocketTrack",
@@ -7,10 +74,14 @@
     "icon": "./assets/images/icon.png",
     "scheme": "pockettrack",
     "userInterfaceStyle": "automatic",
+
     "ios": {
       "icon": "./assets/expo.icon"
     },
+
     "android": {
+      "package": "com.danielayivor.pockettrack",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -19,11 +90,13 @@
       },
       "predictiveBackGestureEnabled": false
     },
+
     "web": {
       "output": "server",
       "favicon": "./assets/images/favicon.png",
       "bundler": "metro"
     },
+
     "plugins": [
       [
         "expo-router",
@@ -44,9 +117,25 @@
       ],
       "expo-sqlite"
     ],
+
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+
+    "extra": {
+      "router": {
+        "headers": {
+          "Cross-Origin-Embedder-Policy": "credentialless",
+          "Cross-Origin-Opener-Policy": "same-origin"
+        },
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a94621b0-b35f-48a6-ae13-5dc4361cc409"
+      }
     }
   }
 }

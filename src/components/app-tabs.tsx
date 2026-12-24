@@ -75,39 +75,19 @@ export default function AppTabs() {
           }}
         />
       </NativeTabs.Trigger>
-      {/* Settings */}
-      <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="more">
+        <NativeTabs.Trigger.Label>More</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           sf={{
-            default: "gearshape",
-            selected: "gearshape.fill",
+            default: "ellipsis.circle",
+            selected: "ellipsis.circle.fill",
           }}
           md={{
-            default: "settings",
-            selected: "settings",
+            default: "more_horiz",
+            selected: "more_horiz",
           }}
         />
       </NativeTabs.Trigger>
-
-      {/* Profile */}
-      <NativeTabs.Trigger name="profile">
-        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          sf={{
-            default: "person.crop.circle",
-            selected: "person.crop.circle.fill",
-          }}
-          md={{
-            default: "account_circle",
-            selected: "account_circle",
-          }}
-        />
-      </NativeTabs.Trigger>
-
-      {/* Budget */}
-    
- 
     </NativeTabs>
   );
 }

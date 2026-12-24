@@ -95,7 +95,7 @@ export default function StatisticScreen() {
         </View>
       ) : (
         <>
-          <View className="mx-5 rounded-3xl bg-slate-900 p-6">
+          <View className="mx-5 rounded-3xl bg-teal-800 p-6">
             <Text className="text-sm text-slate-300">Net cash flow</Text>
             <Text className="mt-3 text-3xl font-bold text-white">
               {formatCurrency(summary.income - summary.expenses)}

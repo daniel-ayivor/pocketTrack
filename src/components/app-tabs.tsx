@@ -1,20 +1,13 @@
 
 import { NativeTabs } from "expo-router/native-tabs";
-import { useColorScheme } from "react-native";
-
-import { Colors } from "@/constants/theme";
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const isDark = scheme === "dark";
-  const colors = Colors[isDark ? "dark" : "light"];
-
   const accentColor = "#0D9488";
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={isDark ? "#164E48" : "#CCFBF1"}
+      backgroundColor="#F8FAFC"
+      indicatorColor="#CCFBF1"
       tintColor={accentColor}
       labelStyle={{
         selected: {
@@ -35,6 +28,20 @@ export default function AppTabs() {
           md={{
             default: "home",
             selected: "home_filled",
+          }}
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="wallets">
+        <NativeTabs.Trigger.Label>Wallets</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{
+            default: "wallet.bifold",
+            selected: "wallet.bifold.fill",
+          }}
+          md={{
+            default: "account_balance_wallet",
+            selected: "account_balance_wallet",
           }}
         />
       </NativeTabs.Trigger>

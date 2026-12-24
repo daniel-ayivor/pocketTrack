@@ -35,6 +35,12 @@ npm run reset-project
 
 This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
 
+## Local data and profile
+
+Wallets, transactions, budgets, preferences, and the single PocketTrack profile are stored in the on-device SQLite database. The first launch lets you create a local profile; signing in works only on that device and does not sync to a server. Passwords are stored as salted PBKDF2 hashes, not plaintext. The sign-in screen is an app-level gate, not database-file encryption.
+
+Database schema changes are managed through the Drizzle migrations in `drizzle/`. On web, SQLite also needs the WASM asset and cross-origin isolation headers configured in Metro and the Expo Router plugin.
+
 ### Other setup steps
 
 - To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
